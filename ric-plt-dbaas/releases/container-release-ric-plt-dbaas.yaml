@@ -1,0 +1,10 @@
+---
+distribution_type: container
+container_release_tag: 0.6.5
+container_pull_registry: nexus3.o-ran-sc.org:10004
+container_push_registry: nexus3.o-ran-sc.org:10002
+project: ric-plt/dbaas
+ref: 3206be2916cb5121283015edb5eedbda9b5fbbf3
+containers:
+    - name: ric-plt-dbaas
+      version: 0.6.5

@@ -1,0 +1,10 @@
+---
+distribution_type: container
+container_release_tag: 0.7.4
+container_pull_registry: nexus3.o-ran-sc.org:10004
+container_push_registry: nexus3.o-ran-sc.org:10002
+project: ric-plt/vespamgr
+ref: ad906f6802d5d922de65405945f09775676fa539
+containers:
+    - name: ric-plt-vespamgr
+      version: 0.7.4

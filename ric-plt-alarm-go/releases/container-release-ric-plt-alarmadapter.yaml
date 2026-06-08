@@ -1,0 +1,11 @@
+---
+distribution_type: container
+container_release_tag: 0.5.17
+container_pull_registry: nexus3.o-ran-sc.org:10004
+container_push_registry: nexus3.o-ran-sc.org:10002
+project: ric-plt/alarm-go
+ref: acd4125c2c61fb5884ad93e09e4e4954f5982ad8
+containers:
+    - name: ric-plt-alarmmanager
+      version: 0.5.17
+
