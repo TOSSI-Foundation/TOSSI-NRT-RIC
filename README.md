@@ -18,6 +18,8 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/TOSSI-Foundation/TOSSI-ANAF">TOSSI ANAF agents</a>
   &nbsp;·&nbsp;
+  <a href="ric-plt-ric-dep/docs/installation-ric.rst">Build guide</a>
+  &nbsp;·&nbsp;
   <a href="#repository-contents">Repository contents</a>
 </p>
 
@@ -51,6 +53,37 @@ The NMS does not operate the RIC's services individually. A **RIC agent** perfor
 
 Together with the SMO and the O1 agent, this gives the operator one console from which the RIC is deployed, connected to the RAN and the SMO, and kept healthy.
 
+## Build and deployment
+
+The [Near-RT RIC build guide](ric-plt-ric-dep/docs/installation-ric.rst) covers cluster setup, deployment recipes, installation, health checks and removal.
+
+**Prerequisites:** a dedicated Ubuntu 20.04 server with root access. To use an existing Kubernetes cluster with Helm 3, skip the first script below.
+
+> [!WARNING]
+> `install_k8s_and_helm.sh` removes any Docker and Kubernetes packages already on the server and resets the existing cluster. Run it only on a fresh server.
+
+Run the following as root, from the root of this repository. It installs with [the TOSSI recipe](ric-plt-ric-dep/RECIPE_EXAMPLE/example_recipe_tossi.yaml):
+
+```bash
+cd ric-plt-ric-dep/bin
+./install_k8s_and_helm.sh
+./install_common_templates_to_helm.sh
+./install -f ../RECIPE_EXAMPLE/example_recipe_tossi.yaml
+```
+
+Check the deployment:
+
+```bash
+kubectl get pods -n ricplt
+curl -v http://localhost:32080/appmgr/ric/v1/health/ready
+```
+
+To uninstall, run `./uninstall` from the same directory.
+
+The recipe pulls the platform images from the TOSSI Foundation's [Docker Hub](https://hub.docker.com/u/tossifoundation). They are copies of the O-RAN SC images, not builds of this source tree. Optional components added with `-c` still come from their original registries.
+
+For xApps, see the [xApp installation guide](ric-plt-ric-dep/docs/installation-xapps.rst).
+
 ## Repository contents
 
 | Group | Directories |
@@ -59,9 +92,9 @@ Together with the SMO and the O1 agent, this gives the operator one console from
 | Management interfaces | `ric-plt-o1` (O1 Mediator), `ric-plt-alarm-go` (Alarm Manager), `ric-plt-vespamgr` (VES Manager) |
 | Data layer | `ric-plt-dbaas` (Database), `ric-plt-sdl`, `ric-plt-sdlgo`, `ric-plt-sdlpy` (Shared Data Layer) |
 | Messaging and xApp frameworks | `ric-plt-lib-rmr` (RMR library), `ric-plt-xapp-frame`, `ric-plt-xapp-frame-py`, `ric-plt-xapp-frame-cpp` |
-| Deployment | `ric-plt-ric-dep` (Helm charts and recipes), `it-dep` (infrastructure deployment) |
+| Deployment | `ric-plt-ric-dep` (Helm charts and recipes) |
 
-Build and run instructions are provided in each component's own `README` or `docs/` directory. Components are primarily implemented in Go, C++ and Python, packaged as containers and deployed with Helm.
+Component-level build and run instructions are provided in each component's own `README` or `docs/` directory. Components are primarily implemented in Go, C++ and Python, packaged as containers and deployed with Helm.
 
 ## Contributing
 
@@ -97,7 +130,6 @@ under the Apache License, Version 2.0.
 | [O-RAN SC ric-plt-xapp-frame-py](https://github.com/o-ran-sc/ric-plt-xapp-frame-py) | `ric-plt-xapp-frame-py`, xApp framework (Python) | Apache-2.0 |
 | [O-RAN SC ric-plt-xapp-frame-cpp](https://github.com/o-ran-sc/ric-plt-xapp-frame-cpp) | `ric-plt-xapp-frame-cpp`, xApp framework (C++) | Apache-2.0 |
 | [O-RAN SC ric-plt-ric-dep](https://github.com/o-ran-sc/ric-plt-ric-dep) | `ric-plt-ric-dep`, Helm charts and deployment recipes | Apache-2.0 |
-| [O-RAN SC it-dep](https://github.com/o-ran-sc/it-dep) | `it-dep`, Infrastructure deployment | Apache-2.0 |
 | O-RAN E2 interface specifications (E2AP, E2SM), O-RAN Alliance WG3 | Interface implemented by the components | Specification |
 | O-RAN A1 interface specifications (A1AP, A1TD), O-RAN Alliance WG2 | Interface implemented by the components | Specification |
 | O-RAN O1 interface specification, O-RAN Alliance WG10 | Interface implemented by the components | Specification |

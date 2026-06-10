@@ -19,16 +19,11 @@
 Getting and Preparing Deployment Scripts
 ----------------------------------------
 
-Clone the ric-plt/dep git repository that has deployment scripts and support files on the target VM.
-
-::
-
-  % git clone "https://gerrit.o-ran-sc.org/r/ric-plt/ric-dep"
-
+Clone the TOSSI-NRT-RIC git repository that has deployment scripts and support files on the target VM.
 
 .. code:: bash
 
-  git clone "https://gerrit.o-ran-sc.org/r/ric-plt/ric-dep"
+  git clone https://github.com/TOSSI-Foundation/TOSSI-NRT-RIC.git
 
 Deploying the Infrastructure and Platform Groups
 ------------------------------------------------
@@ -40,7 +35,7 @@ anymore.
 .. code:: bash
 
   # install kubernetes, kubernetes-CNI, helm and docker 
-  cd ric-dep/bin
+  cd TOSSI-NRT-RIC/ric-plt-ric-dep/bin
   ./install_k8s_and_helm.sh
 
   # install chartmuseum into helm and add ric-common templates
@@ -53,9 +48,8 @@ but first update the deployment recipe as per instructions in the next section.
 Modify the deployment recipe
 ----------------------------
 
-Edit the recipe files ./RECIPE_EXAMPLE/example_recipe_latest_stable.yaml (which is 
-a softlink that points to the latest release version). "example_recipe_latest_unstable.yaml
-points to the latest example file that is under current development.
+Edit the recipe file ./RECIPE_EXAMPLE/example_recipe_tossi.yaml. It is the M release recipe
+with the platform images pulled from the TOSSI Foundation's Docker Hub (docker.io/tossifoundation).
 
 .. code:: bash
 
@@ -84,13 +78,13 @@ For more advanced recipe configuration options, please refer to the recipe confi
 Installing the RIC
 ------------------
 
-After updating the recipe you can deploy the RIC with the command below. Note that generally use the 
-latest recipe marked stable or one from a specific release.
+After updating the recipe you can deploy the RIC with the command below. Use the TOSSI recipe; 
+the other recipes pull images from their original registries.
 
 .. code:: bash
 
-  cd ric-dep/bin
-  ./install -f ../RECIPE_EXAMPLE/PLATFORM/example_recipe_latest_stable.yaml
+  cd TOSSI-NRT-RIC/ric-plt-ric-dep/bin
+  ./install -f ../RECIPE_EXAMPLE/example_recipe_tossi.yaml
 
 
 Checking the Deployment Status
@@ -174,11 +168,11 @@ Undeploying the Infrastructure and Platform Groups
 --------------------------------------------------
 
 To undeploy all the containers, perform the following steps in a root shell
-within the it-dep repository.
+within the TOSSI-NRT-RIC repository.
 
 .. code:: bash
 
-  # cd bin
+  # cd ric-plt-ric-dep/bin
   # ./uninstall
 
 Results similar to below indicate a complete and successful cleanup.
